@@ -10,6 +10,7 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 
 
 @Entity
@@ -30,6 +31,10 @@ public class Libro {
         this.autor = autor;
         this.idiomaOriginal = idiomaOriginal;
     }
+
+    //cardinalidad
+    @OneToMany(mappedBy = "libro")
+    private List<consumo> consumos;
 
     //getters y setters
     public long getIdLibro() {

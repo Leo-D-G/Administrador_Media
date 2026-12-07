@@ -8,6 +8,7 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 
 @Entity
 public class consumo {
@@ -37,6 +38,22 @@ public class consumo {
         this.calificacion = calificacion;
     }
 
+    //cardinalidades
+    @ManyToOne
+    @JoinColumn(name = "idPelicula")
+    private Pelicula pelicula;
+
+    @ManyToOne
+    @JoinColumn(name = "idJuego")
+    private Videojuego videojuego;
+
+    @ManyToOne
+    @JoinColumn(name = "idLibro")
+    private Libro libro;
+
+    
+    
+    
     //getters y setters
     public long getIdConsumo() {
         return idConsumo;
@@ -100,6 +117,6 @@ public class consumo {
         this.calificacion = calificacion;
     }
 
-    
+
 
 }

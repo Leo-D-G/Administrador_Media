@@ -10,6 +10,7 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 
 
 
@@ -33,6 +34,13 @@ public class Pelicula{
         this.director = director;
         this.guinoista = guinoista;
     }
+
+    //cardinalidad
+    @OnetoMany(mappedBy = "pelicula")
+    private List<consumo> consumos;
+
+
+
     //getters y setters
     public long getIdPelicula() {
         return idPelicula;  
