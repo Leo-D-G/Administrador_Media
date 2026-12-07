@@ -21,12 +21,14 @@ public class Libro {
     private int año;
     private String titulo;
     private String autor;
+    private String idiomaOriginal;
 
     //constructor
-    public Libro (int año, String titulo, String autor){
+    public Libro (int año, String titulo, String autor, String idiomaOriginal){
         this.año = año;
         this.titulo = titulo;
         this.autor = autor;
+        this.idiomaOriginal = idiomaOriginal;
     }
 
     //getters y setters
@@ -60,5 +62,12 @@ public class Libro {
 
     public void setAutor(String autor) {
         this.autor = autor;
+    }
+
+    public String getIdiomaOriginal() {
+        return idiomaOriginal;
+    }
+    public void setIdiomaOriginal(String idiomaOriginal) {
+        this.idiomaOriginal = idiomaOriginal;
     }
 }

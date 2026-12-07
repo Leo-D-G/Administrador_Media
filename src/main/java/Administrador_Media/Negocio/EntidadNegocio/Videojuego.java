@@ -22,12 +22,15 @@ public class Videojuego {
     private String nombre;
     private int año;
     private String estudio;
+    private String director;
+
 
     //constructor
-    public Videojuego(String nombre, int año, String estudio) {
+    public Videojuego(String nombre, int año, String estudio, String director) {
         this.nombre = nombre;
         this.año = año;
         this.estudio = estudio;
+        this.director = director;
     }
 
     //getters y setters
@@ -61,5 +64,13 @@ public class Videojuego {
 
     public void setEstudio(String estudio) {
         this.estudio = estudio;
+    }
+
+    public String getDirector() {
+        return director;
+    }
+
+    public void setDirector(String director) {
+        this.director = director;
     }
 }

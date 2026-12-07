@@ -24,12 +24,14 @@ public class Pelicula{
     private int año;
     private String titulo;
     private String director;
+    private String guinoista;
 
     //constructor 
-    public Pelicula (int año, String titulo, String director){
+    public Pelicula (int año, String titulo, String director, String guinoista){
         this.año = año;
         this.titulo = titulo;
         this.director = director;
+        this.guinoista = guinoista;
     }
     //getters y setters
     public long getIdPelicula() {
@@ -64,6 +66,10 @@ public class Pelicula{
         this.director = director;
     }
 
-    
-
+    public String getGuinoista() {
+        return guinoista;
+    }
+    public void setGuinoista(String guinoista) {
+        this.guinoista = guinoista;
+    }
 }

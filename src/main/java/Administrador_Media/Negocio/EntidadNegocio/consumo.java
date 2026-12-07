@@ -1,0 +1,105 @@
+package main.java.Administrador_Media.Negocio.EntidadNegocio;
+
+import java.lang.annotation.Inherited;
+
+import jakarta.persistence.Entity;
+
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
+@Entity
+public class consumo {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private long idConsumo;
+    //atributos
+
+    private LocalDate fechaIn;
+    private LocalDate fechaFin;
+    private String plataforma; //(opcional, videojuego)
+    private String idioma;
+    private String editorial; //(opcional, libro)
+    private String reseña; //(opcional)
+    private double calificacion; //(opcional)
+
+
+    //constructor 
+
+    public consumo(LocalDate fechaIn, LocalDate fechaFin, String plataforma, String idioma, String editorial, String reseña, double calificacion) {
+        this.fechaIn = fechaIn;
+        this.fechaFin = fechaFin;
+        this.plataforma = plataforma;
+        this.idioma = idioma;
+        this.editorial = editorial;
+        this.reseña = reseña;
+        this.calificacion = calificacion;
+    }
+
+    //getters y setters
+    public long getIdConsumo() {
+        return idConsumo;
+    }
+    public void setIdConsumo(long idConsumo) {
+        this.idConsumo = idConsumo;
+    }
+    public LocalDate getFechaIn() {
+        return fechaIn;
+    }
+    
+    public void setFechaIn(LocalDate fechaIn) {
+        this.fechaIn = fechaIn;
+    }
+
+    public LocalDate getFechaFin() {
+        return fechaFin;
+    }
+
+    public void setFechaFin(LocalDate fechaFin) {
+        this.fechaFin = fechaFin;
+    }
+
+    public String getPlataforma() {
+        return plataforma;
+    }
+
+    public void setPlataforma(String plataforma) {
+        this.plataforma = plataforma;
+    }
+
+    public String getIdioma() {
+        return idioma;
+    }
+
+    public void setIdioma(String idioma) {
+        this.idioma = idioma;
+    }
+
+    public String getEditorial() {
+        return editorial;
+    }
+
+    public void setEditorial(String editorial) {
+        this.editorial = editorial;
+    }
+
+    public String getReseña() {
+        return reseña;
+    }
+
+    public void setReseña(String reseña) {
+        this.reseña = reseña;
+    }
+
+    public double getCalificacion() {
+        return calificacion;
+    }
+
+    public void setCalificacion(double calificacion) {
+        this.calificacion = calificacion;
+    }
+
+    
+
+}
