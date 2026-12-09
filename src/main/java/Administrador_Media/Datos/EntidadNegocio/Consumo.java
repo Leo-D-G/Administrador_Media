@@ -1,6 +1,7 @@
-package main.java.Administrador_Media.Negocio.EntidadNegocio;
+package Administrador_Media.Datos.EntidadNegocio;
 
 import java.lang.annotation.Inherited;
+import java.time.LocalDate;
 
 import jakarta.persistence.Entity;
 
@@ -8,10 +9,11 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 
 @Entity
-public class consumo {
+public class Consumo {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long idConsumo;
@@ -28,7 +30,7 @@ public class consumo {
 
     //constructor 
 
-    public consumo(LocalDate fechaIn, LocalDate fechaFin, String plataforma, String idioma, String editorial, String reseña, double calificacion) {
+    public Consumo(LocalDate fechaIn, LocalDate fechaFin, String plataforma, String idioma, String editorial, String reseña, double calificacion) {
         this.fechaIn = fechaIn;
         this.fechaFin = fechaFin;
         this.plataforma = plataforma;

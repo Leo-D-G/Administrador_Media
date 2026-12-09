@@ -1,4 +1,4 @@
-package main.java.Administrador_Media.Negocio.EntidadNegocio;
+package Administrador_Media.Datos.EntidadNegocio;
 
 import java.util.List;
 
@@ -36,7 +36,7 @@ public class Videojuego {
 
     //cardinalidad
     @OneToMany(mappedBy = "videojuego")
-    private List<consumo> consumos;
+    private List<Consumo> consumos;
     
 
     //getters y setters

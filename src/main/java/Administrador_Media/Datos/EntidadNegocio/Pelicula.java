@@ -1,4 +1,4 @@
-package main.java.Administrador_Media.Negocio.EntidadNegocio;
+package Administrador_Media.Datos.EntidadNegocio;
 import java.lang.annotation.Inherited;
 import java.util.List;
 
@@ -36,8 +36,8 @@ public class Pelicula{
     }
 
     //cardinalidad
-    @OnetoMany(mappedBy = "pelicula")
-    private List<consumo> consumos;
+    @OneToMany(mappedBy = "pelicula")
+    private List<Consumo> consumos;
 
 
 
