@@ -57,6 +57,33 @@ public class Consumo {
     
     
     //getters y setters
+    
+    public Pelicula getPelicula() {
+        return pelicula;
+    }
+
+    public void setPelicula(Pelicula pelicula) {
+        this.pelicula = pelicula;
+    }
+
+    public Videojuego getVideojuego() {
+        return videojuego;
+    }
+
+    public void setVideojuego(Videojuego videojuego) {
+        this.videojuego = videojuego;
+    }
+
+    public Libro getLibro() {
+        return libro;
+    }
+
+    public void setLibro(Libro libro) {
+        this.libro = libro;
+    }
+
+    
+    
     public long getIdConsumo() {
         return idConsumo;
     }
