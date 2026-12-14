@@ -9,7 +9,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface repoLibro extends JpaRepository<Libro, Long> {
     List<Libro> findByTituloContainingIgnoreCase(String titulo);
-
+    public Libro findByIdLibro(Long idLibro);
     //verificar que existe
     Optional <Libro> findByTituloLibro(String titulo);
 }

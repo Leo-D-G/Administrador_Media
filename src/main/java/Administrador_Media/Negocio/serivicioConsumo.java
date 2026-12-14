@@ -43,21 +43,13 @@ public class serivicioConsumo {
 
     }
 
-    public Consumo registrarConsumo(Consumo consumo){
-        
-        /*para registrar el consumo primero debe de validar campos como las fechas que son
-        obligatorias y deben de estar en orden, usa el metodo anterior para validar
-        que el consumo solo tenga un tipo de obra asociado, despues de validar esto, se puede
-        guardar el consumo en el repositorio */
-        
+    //verifica que el consumo sea valido
+    private void validarConsumo (Consumo consumo){
+
         if(consumo == null){
             throw new IllegalArgumentException("El consumo no puede ser nulo");
         }
-
-        if(!validarObra(consumo)){
-            throw new IllegalArgumentException("El consumo solo puede estar asociado a un solo tipo de obra");
-        }
-
+        
         if(consumo.getFechaIn() ==null || consumo.getFechaFin() ==null){
             throw new IllegalArgumentException("Las fechas de inicio y fin son obligaorias");
         }
@@ -66,11 +58,21 @@ public class serivicioConsumo {
             throw new IllegalArgumentException("La fecha de inicio no puede ser posterior a la fecha de fin");
         }
 
-        return repoConsumo.save(consumo);
+        //valida el formato de la calificacion
+        double calif= consumo.getCalificacion();
+        if(calif<0 || calif>10 || calif *10 != Math.round(calif*10)){
+            throw new IllegalArgumentException("La calificacion debe de estar entre 0 y 10 y tener un decimal");
+        }
     }
+
+
+    
 
     public Consumo registrarConsumoVideojuego (Consumo consumo, Long idVideojuego){
 
+        validarConsumo(consumo);
+
+        Videojuego videojuego = repoVideojuego.findById(idVideojuego).orElseThrow(() -> new IllegalArgumentException("Videojuego no encontrado"));
 
 
         return repoConsumo.save(consumo);

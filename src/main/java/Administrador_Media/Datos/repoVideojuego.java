@@ -10,8 +10,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 
 public interface repoVideojuego extends JpaRepository<Videojuego, Long> {
+    
     List<Videojuego> findByNombreContainingIgnoreCase(String nombre);
-
+    public Videojuego findByIdVideojuego(Long idVideojuego);
     //verificar que existe
     Optional <Videojuego> findByNombreVideojuego(String nombre);
 
