@@ -1,6 +1,10 @@
 package Administrador_Media.Negocio;
 
 import org.springframework.stereotype.Service;
+
+import java.time.LocalDate;
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import Administrador_Media.Datos.repoConsumo;
 import Administrador_Media.Datos.repoVideojuego;
@@ -8,12 +12,19 @@ import Administrador_Media.Datos.repoPelicula;
 import Administrador_Media.Datos.repoLibro;
 
 import Administrador_Media.Datos.EntidadNegocio.Consumo;
+import Administrador_Media.Datos.EntidadNegocio.Videojuego;
+import Administrador_Media.Datos.EntidadNegocio.Pelicula;
+import Administrador_Media.Datos.EntidadNegocio.Libro;
 
 @Service
 public class serivicioConsumo {
     
     @Autowired
     private repoConsumo repoConsumo;
+    private repoVideojuego repoVideojuego;
+    private repoPelicula repoPelicula;
+    private repoLibro repoLibro;
+
 
     //valida que un consumo solo tenga un tipo de obra asociada 
     private boolean validarObra(Consumo consumo){
@@ -40,7 +51,6 @@ public class serivicioConsumo {
         con mas de una obra, entonces el contador sera mayor a uno y no regresara true */
 
         return asociada == 1;
-
     }
 
     //verifica que el consumo sea valido
@@ -67,28 +77,81 @@ public class serivicioConsumo {
 
 
     
-
+    /*Al registrar un consumo con un metodo diferente por tipo de obra, 
+    podemos hacer que los demas tipos sean null, de esta forma nos aseguramos que solo tenga un tipo de 
+    obra asociada, siendo asi tambien permite agregar varios consumo a una misma obra, sin permitir 
+    agregar consumos a otro tipo de obra, en este caso ya no seria necesario el primer metodo 
+    ((ValidarObra()) pero igual lo dejo por si las dudas xd */
     public Consumo registrarConsumoVideojuego (Consumo consumo, Long idVideojuego){
-
+        //validamos el consumo primero 
         validarConsumo(consumo);
 
+        //se busca la obra por id, si no existe lanza excepcion
         Videojuego videojuego = repoVideojuego.findById(idVideojuego).orElseThrow(() -> new IllegalArgumentException("Videojuego no encontrado"));
+        
+        //los otros tipos de obra se mandan a null
+        consumo.setVideojuego(videojuego);
+        consumo.setPelicula(null);
+        consumo.setLibro(null);
 
-
+        //se guarda el consumo en la base
         return repoConsumo.save(consumo);
     }
 
     public Consumo registrarConsumoPelicula (Consumo consumo, Long idPelicula){
 
-        
+        validarConsumo(consumo);
+
+        Pelicula pelicula = repoPelicula.findById(idPelicula).orElseThrow(() -> new IllegalArgumentException(
+            "La pelicula no existe."));
+
+        consumo.setVideojuego(null);
+        consumo.setPelicula(pelicula);
+        consumo.setLibro(null);
+
+        return repoConsumo.save(consumo);
+    }
+
+
+    public Consumo registrarConsumoLibro (Consumo consumo, Long idLibro) {
+        validarConsumo(consumo);
+
+        Libro libro = repoLibro.findById(idLibro).orElseThrow(() -> new IllegalArgumentException(
+            "El libro no existe."));
+
+        consumo.setVideojuego(null);
+        consumo.setPelicula(null);
+        consumo.setLibro(libro);
         
         return repoConsumo.save(consumo);
     }
-    public Consumo registrarConsumoLibro (Consumo consumo, Long idLibro){
 
-        
-        
-        return repoConsumo.save(consumo);
+    
+    public List <Consumo> obtenerTodosLosConsumos(){
+        //solo devolvemos todos los consumos con findAll
+        //en este caso devuelve sin importar el tipod e obra
+        return repoConsumo.findAll();
+    }
+
+    /*public List <Consumo> obtenerConsumoVideojuegos(long idVideojuego){
+        //busca todos los consumos asociados a un videojuego
+        return  repoConsumo.findAllById(idVideojuego);
+
+
+    }*/
+
+    //metodo que copie de chat pero no entendi bien para que lo queria 
+    public Consumo obtenerConsumoPorId(Long idConsumo) {
+        return repoConsumo.findById(idConsumo)
+        .orElseThrow(() -> new IllegalArgumentException(
+            "El consumo no existe."
+        ));
+    }
+
+
+    public List<Consumo> obtenerConsumosPorPeriodo(LocalDate fechaInicio, LocalDate fechaFin) {
+
+        return repoConsumo.findByFechaInLessThanEqualAndFechaFinGreaterThanEqual(fechaFin, fechaInicio);
     }
 
 
