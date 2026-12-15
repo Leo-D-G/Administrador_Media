@@ -76,7 +76,7 @@ public class serivicioConsumo {
     }
 
 
-    
+    //-----------------------------------------------------------------------------------------------------------------------------------------------------------------
     /*Al registrar un consumo con un metodo diferente por tipo de obra, 
     podemos hacer que los demas tipos sean null, de esta forma nos aseguramos que solo tenga un tipo de 
     obra asociada, siendo asi tambien permite agregar varios consumo a una misma obra, sin permitir 
@@ -125,21 +125,30 @@ public class serivicioConsumo {
         
         return repoConsumo.save(consumo);
     }
+    //----------------------------------------------------------------------------------------------------------------------------------------------------
 
-    
+    //-----------------------------------------------------------------------------------------------------------------------------------------------------
     public List <Consumo> obtenerTodosLosConsumos(){
         //solo devolvemos todos los consumos con findAll
         //en este caso devuelve sin importar el tipod e obra
         return repoConsumo.findAll();
     }
 
-    /*public List <Consumo> obtenerConsumoVideojuegos(long idVideojuego){
-        //busca todos los consumos asociados a un videojuego
-        return  repoConsumo.findAllById(idVideojuego);
+    public List <Consumo> obtenerConsumoVideojuegos(long idVideojuego){
+        //busca todos los consumos asociados a un videojuego por id
+        return  repoConsumo.findAllByIdVideojuego(idVideojuego);
+    }
 
+    public List <Consumo> obtenerConsumoPeliculas(long idPelicula){
+        return repoConsumo.findAllByIdPelicula(idPelicula);
+    }
 
-    }*/
+    public List <Consumo> obtenerConsumoLibros(long idLibro){
+        return repoConsumo.findAllByIdLibro(idLibro);
+    }
+    //-----------------------------------------------------------------------------------------------------------------------------------------------------
 
+    
     //metodo que copie de chat pero no entendi bien para que lo queria 
     public Consumo obtenerConsumoPorId(Long idConsumo) {
         return repoConsumo.findById(idConsumo)
@@ -150,9 +159,40 @@ public class serivicioConsumo {
 
 
     public List<Consumo> obtenerConsumosPorPeriodo(LocalDate fechaInicio, LocalDate fechaFin) {
-
+        //obtiene el consumo entre ambas fechas 
         return repoConsumo.findByFechaInLessThanEqualAndFechaFinGreaterThanEqual(fechaFin, fechaInicio);
     }
+
+    public void eliminarConsumo(Long idConsumo){
+        
+        if(!repoConsumo.existsById(idConsumo)){
+            throw new IllegalArgumentException("El consumo no existe.");
+            //lanza excepcin si no existe 
+        }
+        //elimina el consumo con el id 
+        repoConsumo.deleteById(idConsumo);
+    }
+
+    public Consumo actualizarConsumo(Long idConsumo, Consumo datosActualizados){
+        
+        //valida que exista el consumo 
+        Consumo consumoExistente = repoConsumo.findById(idConsumo).orElseThrow(() -> new IllegalArgumentException("El consumo no existe."));
+        
+        //validamos que el consumo con los nuevos datos sea correcto
+        validarConsumo(datosActualizados);
+
+        //al consumo sin actualizar se le inyectan los nuevos datos
+        consumoExistente.setFechaIn(datosActualizados.getFechaIn());
+        consumoExistente.setFechaFin(datosActualizados.getFechaFin());
+        consumoExistente.setCalificacion(datosActualizados.getCalificacion());
+        consumoExistente.setPlataforma(datosActualizados.getPlataforma());
+        consumoExistente.setIdioma(datosActualizados.getIdioma());
+        consumoExistente.setEditorial(datosActualizados.getEditorial());
+
+        return repoConsumo.save(consumoExistente);
+    }
+
+    
 
 
 }

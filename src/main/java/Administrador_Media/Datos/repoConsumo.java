@@ -19,11 +19,14 @@ public interface repoConsumo extends JpaRepository<Consumo, Long> {
     List<Pelicula> findByPelicula(long idPelicula);
     List<Libro> findByLibro(long idLibro);
 
-    //recuperar consumo por obra
+    //recuperar consumos por obra
 
     List <Consumo> findAllByVideojuego(Videojuego videojuego);
+    List <Consumo> findAllByIdVideojuego(long idVideojuego);  
     List <Consumo> findAllByPelicula(Pelicula pelicula);
+    List <Consumo> findAllByIdPelicula(long idPelicula);
     List <Consumo> findAllByLibro(Libro libro);
+    List <Consumo> findAllByIdLibro(long idLibro);
 
     //recuperar por fecha 
     List<Consumo> findByFechaInLessThanEqualAndFechaFinGreaterThanEqual(LocalDate inPeriodo, LocalDate finPeriodo);
