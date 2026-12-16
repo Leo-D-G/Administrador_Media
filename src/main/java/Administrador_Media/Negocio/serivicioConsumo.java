@@ -21,8 +21,11 @@ public class serivicioConsumo {
     
     @Autowired
     private repoConsumo repoConsumo;
+    @Autowired
     private repoVideojuego repoVideojuego;
+    @Autowired
     private repoPelicula repoPelicula;
+    @Autowired
     private repoLibro repoLibro;
 
 

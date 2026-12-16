@@ -10,7 +10,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 
 public interface repoVideojuego extends JpaRepository<Videojuego, Long> {
-    
+    //encuentra coincidencias de nombre
     List<Videojuego> findByNombreContainingIgnoreCase(String nombre);
     public Videojuego findByIdVideojuego(Long idVideojuego);
     //verificar que existe
