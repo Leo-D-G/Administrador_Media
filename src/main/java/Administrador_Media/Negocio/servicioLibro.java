@@ -21,8 +21,34 @@ public class servicioLibro {
     @Autowired
     private repoLibro repoLibro;
 
+    private void validarLibro (Libro libro){
+        if (libro == null){
+            throw new IllegalArgumentException("el libro no existe");
+        }
+
+        if (libro.getTitulo()== null || libro.getTitulo().isBlank()){
+
+            throw new IllegalArgumentException("El titulo es obligatorio");
+        }
+
+        if(libro.getAño() <= 0 || libro.getAño() > LocalDate.now().getYear()){
+
+            throw new IllegalArgumentException("EL año es invalido");
+        }
+
+        if (libro.getAutor()==null || libro.getAutor().isBlank()){
+            throw new IllegalArgumentException("El autor es un campo necesario");
+        }
+
+        if(libro.getIdiomaOriginal() ==null || libro.getIdiomaOriginal().isBlank()){
+            throw new IllegalArgumentException("El idioma es necesario ");
+
+        }
+    }
+
 
     public Libro registrarLibro(Libro libro){
+        validarLibro(libro);
 
         return repoLibro.save(libro);
     }
@@ -40,6 +66,8 @@ public class servicioLibro {
     public Libro actualizarDatos(Long idLibro, Libro actualizado){
 
         Libro existente = repoLibro.findById(idLibro).orElseThrow(() -> new IllegalArgumentException("No existe el videojuego"));
+
+        validarLibro(actualizado);
 
         existente.setAño(actualizado.getAño());
         existente.setAutor(actualizado.getAutor());

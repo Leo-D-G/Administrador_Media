@@ -31,8 +31,39 @@ public class servicioVideojuego {
     @Autowired
     private repoVideojuego repoVideojuego;
 
+    
+    /*metodo que valida que todos los campos del registro de una obra no sean nulos
+    o con un formato invalido, en el caso de las cadenas, que no sean cadenas de solo espacios en blanco
+    y que la fecha no sea de un año futuro */
+    private void validarVideojuego (Videojuego videojuego){
+
+        if (videojuego == null){
+            throw new IllegalArgumentException("baila tilin");
+        }
+
+        if (videojuego.getNombre()== null || videojuego.getNombre().isBlank()){
+
+            throw new IllegalArgumentException("El nombre es obligatorio");
+        }
+
+        if(videojuego.getAño() <= 0 || videojuego.getAño() > LocalDate.now().getYear()){
+
+            throw new IllegalArgumentException("EL año es invalido");
+        }
+
+        if (videojuego.getDirector()==null || videojuego.getDirector().isBlank()){
+            throw new IllegalArgumentException("El deirector es un campo necesario");
+        }
+
+        if(videojuego.getEstudio() ==null || videojuego.getEstudio().isBlank()){
+            throw new IllegalArgumentException("El estudio es invalido ");
+
+        }
+    }
+
 
     public Videojuego registrarVideojuego(Videojuego videojuego){
+        validarVideojuego(videojuego);
 
         return repoVideojuego.save(videojuego);
     }
@@ -57,6 +88,7 @@ public class servicioVideojuego {
 
         Videojuego existente = repoVideojuego.findById(idVideojuego).orElseThrow(() -> new IllegalArgumentException("No existe el videojuego"));
 
+        validarVideojuego(actualizado);
 
         existente.setAño(actualizado.getAño());
         existente.setDirector(actualizado.getDirector());
