@@ -14,4 +14,6 @@ public interface repoPelicula extends JpaRepository<Pelicula, Long> {
     public Pelicula findByIdPelicula(Long idPelicula);
     //verificar que existe
     Optional <Pelicula> findByTituloPelicula(String titulo);
+
+    //
 }

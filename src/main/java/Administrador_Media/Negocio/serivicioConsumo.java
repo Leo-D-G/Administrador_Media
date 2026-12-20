@@ -29,6 +29,7 @@ public class serivicioConsumo {
     private repoLibro repoLibro;
 
 
+    
     //valida que un consumo solo tenga un tipo de obra asociada 
     private boolean validarObra(Consumo consumo){
 
@@ -76,6 +77,12 @@ public class serivicioConsumo {
         if(calif<0 || calif>10 || calif *10 != Math.round(calif*10)){
             throw new IllegalArgumentException("La calificacion debe de estar entre 0 y 10 y tener un decimal");
         }
+
+
+        if (consumo.getIdioma()== null || consumo.getIdioma().isBlank()){
+
+            throw new IllegalArgumentException("El idioma debe de ser obligatorio");
+        }
     }
 
 
@@ -88,6 +95,14 @@ public class serivicioConsumo {
     public Consumo registrarConsumoVideojuego (Consumo consumo, Long idVideojuego){
         //validamos el consumo primero 
         validarConsumo(consumo);
+
+        /*Para un videojuego, el atributo "plataforma" del consumo ya no es opcional, al estar
+        asociado a un videojuego, este atributo debe de ser obligatorio, por eso aqui no se permitira
+        el registro si no se llena este campo, y lanzara una excepcion, sin poder registrar el consumo*/
+         if(consumo.getPlataforma()== null || consumo.getPlataforma().isBlank()){
+
+            throw new IllegalArgumentException("La plataforma es obligatoria para un videojuego");
+         }
 
         //se busca la obra por id, si no existe lanza excepcion
         Videojuego videojuego = repoVideojuego.findById(idVideojuego).orElseThrow(() -> new IllegalArgumentException("Videojuego no encontrado"));
@@ -105,6 +120,7 @@ public class serivicioConsumo {
 
         validarConsumo(consumo);
 
+
         Pelicula pelicula = repoPelicula.findById(idPelicula).orElseThrow(() -> new IllegalArgumentException(
             "La pelicula no existe."));
 
@@ -118,6 +134,14 @@ public class serivicioConsumo {
 
     public Consumo registrarConsumoLibro (Consumo consumo, Long idLibro) {
         validarConsumo(consumo);
+
+
+        /*en el caso de un consumo asociado a un libro, la editorial no puede ser opcional, pese a que
+        sea un campo opcional general, al asociarse a un libro, la editorial es un atributo obligatorio */
+        if(consumo.getEditorial()== null || consumo.getEditorial().isBlank()){
+
+            throw new IllegalArgumentException("La editorial es obligatoria");
+        }
 
         Libro libro = repoLibro.findById(idLibro).orElseThrow(() -> new IllegalArgumentException(
             "El libro no existe."));

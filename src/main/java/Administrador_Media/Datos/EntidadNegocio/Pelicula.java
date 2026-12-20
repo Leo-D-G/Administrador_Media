@@ -4,6 +4,7 @@ import java.util.List;
 
 import javax.annotation.processing.Generated;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 
 import jakarta.persistence.FetchType;
@@ -22,9 +23,13 @@ public class Pelicula{
     
     //atributos de la entidad
 
+    @Column (nullable = false)
     private int año;
+    @Column (nullable = false)
     private String titulo;
+    @Column (nullable = false)
     private String director;
+    @Column (nullable = false)
     private String guinoista;
 
     //constructor 

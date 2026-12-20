@@ -4,6 +4,7 @@ import java.util.List;
 
 import javax.annotation.processing.Generated;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 
 import jakarta.persistence.FetchType;
@@ -20,9 +21,13 @@ public class Videojuego {
     //atributos de nuestra ebtidad de negiocio
     private long idJuego;
 
+    @Column (nullable = false)
     private String nombre;
+    @Column (nullable = false)
     private int año;
+    @Column (nullable = false)
     private String estudio;
+    @Column (nullable = false)
     private String director;
 
 
