@@ -3,6 +3,7 @@ package Administrador_Media.Datos.EntidadNegocio;
 import java.lang.annotation.Inherited;
 import java.time.LocalDate;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 
 import jakarta.persistence.FetchType;
@@ -19,9 +20,12 @@ public class Consumo {
     private long idConsumo;
     //atributos
 
+    @Column(nullable = false)
     private LocalDate fechaIn;
+    @Column (nullable = false)
     private LocalDate fechaFin;
     private String plataforma; //(opcional, videojuego)
+    @Column (nullable = false)
     private String idioma;
     private String editorial; //(opcional, libro)
     private String reseña; //(opcional)

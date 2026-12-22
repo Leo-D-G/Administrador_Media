@@ -208,6 +208,26 @@ public class serivicioConsumo {
         //validamos que el consumo con los nuevos datos sea correcto
         validarConsumo(datosActualizados);
 
+        /*validamos que plataforma o editorial no sean null o existan si el consumo pertenece a un videojuego o un libro
+        si el consumo está asociado a un videojuego (primer if/if principal) entonces valida que plataforma no sea null
+        o sea una cadena de solo espacios en blanco, de ser asi lanzara una excepcion */
+        if(consumoExistente.getVideojuego() != null){
+
+            if(consumoExistente.getPlataforma() == null || consumoExistente.getPlataforma().isBlank()){
+                throw new IllegalArgumentException("La plataforma es obligatoria para el consumo de un videojuego");
+            }
+        }else if(consumoExistente.getLibro() != null){
+            /*en este caso es muy similar, pero entra en el else if, si el consumo está asociado a un libro, valida
+            que la editorial no sea null o que solo sea una cadena de espacios en blanco en el if anidado */
+
+            if(consumoExistente.getEditorial()== null || consumoExistente.getEditorial().isBlank()){
+                //lanza excepcion si el consumo no tiene editorial
+                throw new IllegalArgumentException("La editorial es obligatoria para el consumo de un libro");
+            }
+
+        }
+        
+
         //al consumo sin actualizar se le inyectan los nuevos datos
         consumoExistente.setFechaIn(datosActualizados.getFechaIn());
         consumoExistente.setFechaFin(datosActualizados.getFechaFin());
