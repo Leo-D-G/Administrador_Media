@@ -63,7 +63,7 @@
             <!-- Tarjetas de muestra: el controlador las reemplaza por las obras reales -->
             <fx:include source="subObra.fxml" />
             <fx:include source="subObra.fxml" />
-            <fx:include source="sunObra.fxml" />
+            <fx:include source="subObra.fxml" />
          </TilePane>
       </content>
    </ScrollPane>
