@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:id="tarjeta" onMouseClicked="#abrirDetalle" prefHeight="300.0" prefWidth="240.0" spacing="6.0" styleClass="tarjeta" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ejemplo.consumo.controller.ObraCardController">
+   <padding><Insets top="12.0" right="14.0" bottom="12.0" left="14.0" /></padding>
+   <StackPane minHeight="160.0" prefHeight="160.0">
+      <Label styleClass="dato" text="Portada" />
+      <ImageView fx:id="imgPortada" fitHeight="160.0" fitWidth="200.0" preserveRatio="true" />
+   </StackPane>
+   <Label fx:id="lblTitulo" styleClass="tarjeta-titulo" text="Título de la obra" wrapText="true" />
+   <HBox spacing="8.0">
+      <Label fx:id="lblCreador" styleClass="dato" text="Autor" />
+      <Region HBox.hgrow="ALWAYS" />
+      <Label fx:id="lblAnio" minWidth="-Infinity" styleClass="dato" text="0000" />
+   </HBox>
+   <VBox>
+      <Label fx:id="lblInicio" styleClass="dato" text="Empezado: dd/mm/aaaa" />
+      <Label fx:id="lblFin" styleClass="dato" text="Terminado: dd/mm/aaaa" />
+   </VBox>
+</VBox>

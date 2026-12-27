@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="650.0" prefWidth="1050.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ejemplo.consumo.controller.MainController">
+   <left>
+      <VBox alignment="CENTER_LEFT" prefWidth="150.0" spacing="8.0" styleClass="menu-lateral">
+         <fx:define>
+            <ToggleGroup fx:id="grupoMenu" />
+         </fx:define>
+         <ToggleButton fx:id="btnRegistrar" maxWidth="Infinity" mnemonicParsing="false" onAction="#mostrarRegistrar" styleClass="menu-boton" text="REGISTRAR">
+            <toggleGroup>
+               <ToggleGroup fx:id="grupoMenu" />
+            </toggleGroup></ToggleButton>
+         <ToggleButton fx:id="btnCatalogo" maxWidth="Infinity" mnemonicParsing="false" onAction="#mostrarCatalogo" selected="true" styleClass="menu-boton" text="CATÁLOGO" toggleGroup="$grupoMenu" />
+         <ToggleButton fx:id="btnCalendario" maxWidth="Infinity" mnemonicParsing="false" onAction="#mostrarCalendario" styleClass="menu-boton" text="CALENDARIO" toggleGroup="$grupoMenu" />
+      </VBox>
+   </left>
+   <right>
+      <StackPane fx:id="contenido" BorderPane.alignment="CENTER">
+         <fx:include fx:id="catalogo" source="ventanaCatalogo.fxml" />
+      </StackPane>
+   </right>
+</BorderPane>
