@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.Double?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Polygon?>
+<?import javafx.scene.shape.Rectangle?>
+
+<VBox fx:id="celda" alignment="CENTER" onMouseClicked="#seleccionarDia" maxHeight="Infinity" maxWidth="Infinity" minHeight="55.0" prefHeight="70.0" prefWidth="86.0" spacing="6.0" styleClass="dia" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ejemplo.consumo.controller.DiaCalendarioController">
+   <Label fx:id="lblDia" styleClass="dia-numero" text="00" />
+   <HBox alignment="CENTER" minHeight="10.0" spacing="5.0">
+      <Circle fx:id="marcaNovela" radius="5.0" styleClass="marca-novela" />
+      <Rectangle fx:id="marcaPelicula" height="9.0" width="9.0" styleClass="marca-pelicula" />
+      <Polygon fx:id="marcaVideojuego" styleClass="marca-videojuego"><points><Double fx:value="5.0" /><Double fx:value="0.0" /><Double fx:value="10.0" /><Double fx:value="9.0" /><Double fx:value="0.0" /><Double fx:value="9.0" /></points></Polygon>
+   </HBox>
+</VBox>

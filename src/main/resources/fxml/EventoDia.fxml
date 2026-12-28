@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="2.0" styleClass="evento" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ejemplo.consumo.controller.EventoDiaController">
+   <Label fx:id="lblObra" styleClass="evento-obra" text="Título de la obra (año)" wrapText="true" />
+   <Label fx:id="lblDetalle" styleClass="evento-detalle" text="se inició en esta fecha" wrapText="true" />
+</VBox>

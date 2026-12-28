@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.Double?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Polygon?>
+<?import javafx.scene.shape.Rectangle?>
+
+<BorderPane prefHeight="650.0" prefWidth="900.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ejemplo.consumo.controller.CalendarioController">
+   <top>
+      <HBox alignment="CENTER" spacing="35.0" styleClass="barra-filtros">
+         <padding><Insets top="14.0" right="12.0" bottom="14.0" left="12.0" /></padding>
+         <RadioButton fx:id="rbtNovela" mnemonicParsing="false" onAction="#filtrar" selected="true" text="Novelas">
+            <graphic><Circle radius="5.0" styleClass="marca-novela" /></graphic>
+         </RadioButton>
+         <RadioButton fx:id="rbtPelicula" mnemonicParsing="false" onAction="#filtrar" selected="true" text="Películas">
+            <graphic><Rectangle height="9.0" width="9.0" styleClass="marca-pelicula" /></graphic>
+         </RadioButton>
+         <RadioButton fx:id="rbtVideojuego" mnemonicParsing="false" onAction="#filtrar" selected="true" text="Videojuegos">
+            <graphic><Polygon styleClass="marca-videojuego"><points><Double fx:value="5.0" /><Double fx:value="0.0" /><Double fx:value="10.0" /><Double fx:value="9.0" /><Double fx:value="0.0" /><Double fx:value="9.0" /></points></Polygon></graphic>
+         </RadioButton>
+      </HBox>
+   </top>
+   <center>
+      <VBox spacing="10.0">
+         <padding><Insets top="12.0" right="12.0" bottom="12.0" left="12.0" /></padding>
+         <HBox alignment="CENTER">
+            <Button mnemonicParsing="false" onAction="#mesAnterior" text="◀" />
+            <Label fx:id="lblMes" alignment="CENTER" maxWidth="Infinity" styleClass="titulo-mes" text="Noviembre 2026" HBox.hgrow="ALWAYS" />
+            <Button mnemonicParsing="false" onAction="#mesSiguiente" text="▶" />
+         </HBox>
+         <GridPane hgap="6.0">
+            <columnConstraints>
+               <ColumnConstraints hgrow="ALWAYS" percentWidth="14.2857" />
+               <ColumnConstraints hgrow="ALWAYS" percentWidth="14.2857" />
+               <ColumnConstraints hgrow="ALWAYS" percentWidth="14.2857" />
+               <ColumnConstraints hgrow="ALWAYS" percentWidth="14.2857" />
+               <ColumnConstraints hgrow="ALWAYS" percentWidth="14.2857" />
+               <ColumnConstraints hgrow="ALWAYS" percentWidth="14.2857" />
+               <ColumnConstraints hgrow="ALWAYS" percentWidth="14.2857" />
+            </columnConstraints>
+            <rowConstraints><RowConstraints minHeight="30.0" /></rowConstraints>
+            <Label styleClass="dia-semana" text="Dom" GridPane.columnIndex="0" />
+            <Label styleClass="dia-semana" text="Lun" GridPane.columnIndex="1" />
+            <Label styleClass="dia-semana" text="Mar" GridPane.columnIndex="2" />
+            <Label styleClass="dia-semana" text="Mié" GridPane.columnIndex="3" />
+            <Label styleClass="dia-semana" text="Jue" GridPane.columnIndex="4" />
+            <Label styleClass="dia-semana" text="Vie" GridPane.columnIndex="5" />
+            <Label styleClass="dia-semana" text="Sáb" GridPane.columnIndex="6" />
+         </GridPane>
+         <GridPane fx:id="rejillaDias" hgap="6.0" vgap="6.0" VBox.vgrow="ALWAYS">
+            <columnConstraints>
+               <ColumnConstraints hgrow="ALWAYS" percentWidth="14.2857" />
+               <ColumnConstraints hgrow="ALWAYS" percentWidth="14.2857" />
+               <ColumnConstraints hgrow="ALWAYS" percentWidth="14.2857" />
+               <ColumnConstraints hgrow="ALWAYS" percentWidth="14.2857" />
+               <ColumnConstraints hgrow="ALWAYS" percentWidth="14.2857" />
+               <ColumnConstraints hgrow="ALWAYS" percentWidth="14.2857" />
+               <ColumnConstraints hgrow="ALWAYS" percentWidth="14.2857" />
+            </columnConstraints>
+            <rowConstraints>
+               <RowConstraints vgrow="ALWAYS" />
+               <RowConstraints vgrow="ALWAYS" />
+               <RowConstraints vgrow="ALWAYS" />
+               <RowConstraints vgrow="ALWAYS" />
+               <RowConstraints vgrow="ALWAYS" />
+               <RowConstraints vgrow="ALWAYS" />
+            </rowConstraints>
+            <!-- Celdas de muestra: el controlador las reemplaza por los días del mes -->
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="4" GridPane.rowIndex="0" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="5" GridPane.rowIndex="0" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="6" GridPane.rowIndex="0" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="4" GridPane.rowIndex="1" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="5" GridPane.rowIndex="1" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="6" GridPane.rowIndex="1" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="4" GridPane.rowIndex="2" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="5" GridPane.rowIndex="2" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="6" GridPane.rowIndex="2" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="4" GridPane.rowIndex="3" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="5" GridPane.rowIndex="3" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="6" GridPane.rowIndex="3" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="2" GridPane.rowIndex="4" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="3" GridPane.rowIndex="4" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="4" GridPane.rowIndex="4" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="5" GridPane.rowIndex="4" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="6" GridPane.rowIndex="4" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="2" GridPane.rowIndex="5" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="3" GridPane.rowIndex="5" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="4" GridPane.rowIndex="5" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="5" GridPane.rowIndex="5" />
+            <fx:include source="DiaCalendario.fxml" GridPane.columnIndex="6" GridPane.rowIndex="5" />
+         </GridPane>
+      </VBox>
+   </center>
+   <right>
+      <VBox prefWidth="250.0" styleClass="panel-dia">
+         <Label fx:id="lblFecha" styleClass="fecha-seleccionada" text="Martes 10 Nov" />
+         <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="scroll-obras" VBox.vgrow="ALWAYS">
+            <content>
+               <VBox fx:id="contenedorEventos">
+                  <fx:include source="EventoDia.fxml" />
+                  <fx:include source="EventoDia.fxml" />
+               </VBox>
+            </content>
+         </ScrollPane>
+      </VBox>
+   </right>
+</BorderPane>
