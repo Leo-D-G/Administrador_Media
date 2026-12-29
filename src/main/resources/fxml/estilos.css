@@ -67,3 +67,13 @@
 .fecha-seleccionada { -fx-font-family: "Serif"; -fx-font-size: 26px; -fx-padding: 8 12 12 12; -fx-max-width: Infinity; -fx-border-color: #333333; -fx-border-width: 0 0 1 0; }
 .evento { -fx-padding: 12; -fx-border-color: #cccccc; -fx-border-width: 0 0 1 0; }
 .evento-obra, .evento-detalle { -fx-font-family: "Serif"; -fx-font-size: 15px; }
+
+/* Detalle de obra */
+.detalle-titulo { -fx-font-family: "Serif"; -fx-font-size: 28px; }
+.detalle-texto { -fx-font-family: "Serif"; -fx-font-size: 14px; }
+.panel-registros { -fx-border-color: #cccccc; -fx-border-width: 0 0 0 1; }
+.barra-registrar { -fx-padding: 8; -fx-border-color: #cccccc; -fx-border-width: 0 0 1 0; }
+.boton-registrar { -fx-font-family: "Serif"; -fx-font-size: 24px; -fx-background-color: #cccccc; -fx-border-color: #333333; -fx-background-radius: 0; -fx-cursor: hand; }
+.boton-registrar:hover { -fx-background-color: #bbbbbb; }
+.registros-titulo { -fx-font-family: "Serif"; -fx-font-size: 22px; -fx-padding: 4 14 0 14; }
+.registro { -fx-padding: 8 10 16 10; -fx-border-color: #cccccc; -fx-border-width: 0 0 1 0; }

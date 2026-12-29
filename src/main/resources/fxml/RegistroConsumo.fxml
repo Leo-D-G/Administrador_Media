@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="5.0" styleClass="registro" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ejemplo.consumo.controller.RegistroConsumoController">
+   <VBox>
+      <HBox spacing="6.0">
+         <Label minWidth="100.0" styleClass="detalle-texto" text="Fecha de inicio:" />
+         <Label fx:id="lblInicio" styleClass="detalle-texto" text="dd/mm/aaaa" />
+      </HBox>
+      <HBox spacing="6.0">
+         <Label minWidth="100.0" styleClass="detalle-texto" text="Fecha de fin:" />
+         <Label fx:id="lblFin" styleClass="detalle-texto" text="dd/mm/aaaa" />
+      </HBox>
+   </VBox>
+   <HBox fx:id="filaPlataforma" spacing="6.0">
+      <Label minWidth="100.0" styleClass="detalle-texto" text="Plataforma:" />
+      <Label fx:id="lblPlataforma" styleClass="detalle-texto" text="-" />
+   </HBox>
+   <HBox spacing="6.0">
+      <Label minWidth="100.0" styleClass="detalle-texto" text="Calificación:" />
+      <Label fx:id="lblCalificacion" styleClass="detalle-texto" text="0/10" />
+   </HBox>
+   <Label styleClass="detalle-texto" text="Reseña:" />
+   <TextArea fx:id="txtResena" editable="false" prefRowCount="3" promptText="Sin reseña" wrapText="true" />
+</VBox>

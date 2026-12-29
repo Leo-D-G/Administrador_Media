@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox prefHeight="500.0" prefWidth="820.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ejemplo.consumo.controller.ObraDetalleController">
+   <VBox minWidth="390.0" prefWidth="390.0" spacing="10.0">
+      <padding><Insets top="18.0" right="18.0" bottom="18.0" left="20.0" /></padding>
+      <StackPane minHeight="220.0" prefHeight="220.0">
+         <Label styleClass="dato" text="Portada" />
+         <ImageView fx:id="imgPortada" fitHeight="220.0" fitWidth="320.0" preserveRatio="true" />
+      </StackPane>
+      <Label fx:id="lblTitulo" styleClass="detalle-titulo" text="Título de la obra" wrapText="true">
+         <VBox.margin><Insets top="20.0" /></VBox.margin>
+      </Label>
+      <Label fx:id="lblCreador" styleClass="detalle-texto" text="Autor / Director / Estudio" wrapText="true" />
+      <Label fx:id="lblAnio" styleClass="detalle-texto" text="0000" />
+   </VBox>
+
+   <VBox styleClass="panel-registros" HBox.hgrow="ALWAYS">
+      <StackPane styleClass="barra-registrar">
+         <Button fx:id="btnRegistrar" mnemonicParsing="false" onAction="#registrar" styleClass="boton-registrar" text="REGISTRAR" />
+      </StackPane>
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="scroll-obras" vbarPolicy="ALWAYS" VBox.vgrow="ALWAYS">
+         <content>
+            <VBox>
+               <Label styleClass="registros-titulo" text="Registros" />
+               <VBox fx:id="contenedorRegistros">
+                  <!-- Registros de muestra: el controlador los reemplaza -->
+                  <fx:include source="RegistroConsumo.fxml" />
+                  <fx:include source="RegistroConsumo.fxml" />
+               </VBox>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </VBox>
+</HBox>
