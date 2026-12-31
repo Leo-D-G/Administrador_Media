@@ -77,3 +77,10 @@
 .boton-registrar:hover { -fx-background-color: #bbbbbb; }
 .registros-titulo { -fx-font-family: "Serif"; -fx-font-size: 22px; -fx-padding: 4 14 0 14; }
 .registro { -fx-padding: 8 10 16 10; -fx-border-color: #cccccc; -fx-border-width: 0 0 1 0; }
+
+/* Formularios de registro */
+.formulario { -fx-background-color: white; }
+.registro-encabezado { -fx-font-family: "Serif"; -fx-font-size: 40px; }
+.registro-obra { -fx-font-family: "Serif"; -fx-font-size: 20px; }
+.boton-primario { -fx-background-color: #1976d2; -fx-text-fill: white; }
+.error { -fx-text-fill: #c62828; }

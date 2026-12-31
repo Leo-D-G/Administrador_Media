@@ -17,7 +17,7 @@
       </HBox>
    </VBox>
    <HBox fx:id="filaPlataforma" spacing="6.0">
-      <Label minWidth="100.0" styleClass="detalle-texto" text="Plataforma:" />
+      <Label fx:id="lblEtiquetaPlataforma" minWidth="100.0" styleClass="detalle-texto" text="Plataforma:" />
       <Label fx:id="lblPlataforma" styleClass="detalle-texto" text="-" />
    </HBox>
    <HBox spacing="6.0">
